@@ -40,8 +40,9 @@ public class ScannedCodesAdapter extends RecyclerView.Adapter<ScannedCodesAdapte
         QRCode qrCode = codes.get(position);
         holder.tvQRCode.setText("QR-код: " + qrCode.getValue());
         holder.btnDelete.setOnClickListener(v -> {
-            if (onDeleteClickListener != null) {
-                onDeleteClickListener.onDelete(position);
+            int currentPosition = holder.getAdapterPosition();
+            if (onDeleteClickListener != null && currentPosition != RecyclerView.NO_POSITION) {
+                onDeleteClickListener.onDelete(currentPosition);
             }
         });
     }
