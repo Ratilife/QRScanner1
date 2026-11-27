@@ -35,7 +35,7 @@
         <activity
             android:name=".ui.activities.InventoryActivity"
             android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
+            />
 
         <activity
             android:name=".ui.activities.ScanActivity"
@@ -51,7 +51,7 @@
         <activity
             android:name=".ui.activities.SendActivity"
             android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
+           />
         
         <activity
             android:name=".ui.activities.JsonInventoryActivity"
