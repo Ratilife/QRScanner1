@@ -44,6 +44,16 @@
         android:text="@string/send"
         android:textSize="18sp"
         android:padding="16dp"
+        android:layout_marginBottom="16dp"
+        app:backgroundTint="@color/primary" />
+
+    <Button
+        android:id="@+id/btnExit"
+        android:layout_width="match_parent"
+        android:layout_height="87dp"
+        android:padding="16dp"
+        android:text="ВЫХОД"
+        android:textSize="18sp"
         app:backgroundTint="@color/primary" />
 
 </LinearLayout>
