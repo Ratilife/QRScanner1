@@ -9,6 +9,7 @@ import com.example.qrscanner.data.repositories.QRCodeRepository;
 import com.example.qrscanner.models.QRCode;
 
 import java.util.List;
+import java.util.Set;
 
 public class ListScannedViewModel extends AndroidViewModel {
     private QRCodeRepository repository;
@@ -41,6 +42,13 @@ public class ListScannedViewModel extends AndroidViewModel {
     public List<QRCode> getCodes() {
         return repository.getSessionCodes();
     }
+
+    /** Удалить отмеченные записи и обновить список на доске объявлений. */
+    public void deleteSelected(Set<Integer> positions) {
+        repository.removeSessionCodes(positions);
+        loadSessionCodes();
+    }
+
 }
 
 

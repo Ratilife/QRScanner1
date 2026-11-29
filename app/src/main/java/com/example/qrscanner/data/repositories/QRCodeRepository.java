@@ -11,8 +11,10 @@ import com.example.qrscanner.data.local.entities.QRCodeEntity;
 import com.example.qrscanner.models.QRCode;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+import java.util.Set;
 
 public class QRCodeRepository {
     private QRCodeDao qrCodeDao;
@@ -100,6 +102,19 @@ public class QRCodeRepository {
         protected Void doInBackground(Long... ids) {
             qrCodeDao.deleteById(ids[0]);
             return null;
+        }
+    }
+    /**
+     * Удаляет из списка сессии записи по набору позиций.
+     * Удаление идёт от больших позиций к меньшим — иначе
+     * после каждого удаления хвост списка съезжает и
+     * следующая позиция укажет не на ту запись.
+     */
+    public void removeSessionCodes(Set<Integer> positions) {
+        List<Integer> sorted = new ArrayList<>(positions);
+        Collections.sort(sorted, Collections.reverseOrder());
+        for (int pos : sorted) {
+            sessionCodes.remove((int) pos);
         }
     }
 }

@@ -6,6 +6,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.lifecycle.ViewModelProvider;
@@ -13,11 +14,12 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.qrscanner.R;
-import com.example.qrscanner.models.QRCode;
+
 import com.example.qrscanner.ui.adapters.ScannedCodesAdapter;
 import com.example.qrscanner.ui.viewmodels.ListScannedViewModel;
+import android.widget.Toast;
+import java.util.Set;
 
-import java.util.List;
 
 /**
  * ListScannedActivity — экран списка отсканированных кодов.
@@ -69,8 +71,8 @@ public class ListScannedActivity extends AppCompatActivity {
     private RecyclerView recyclerView;
     private TextView tvEmpty;
 
-    // Кнопки: «СКАНИРОВАТЬ СНОВА» и «НАЗАД К СПИСКУ» (finish()).
-    private Button btnRescan, btnBackToList;
+    // Кнопки: «ПОВТОР» (новый сканер) и «УДАЛИТЬ» (групповое удаление отмеченных).
+    private Button btnRescan, btnDeleteSelected;
 
     // Адаптер для RecyclerView — связывает список QRCode с ViewHolder'ами.
     private ScannedCodesAdapter adapter;
@@ -114,15 +116,10 @@ public class ListScannedActivity extends AppCompatActivity {
         recyclerView = findViewById(R.id.recyclerViewScanned);
         tvEmpty = findViewById(R.id.tvEmpty);
         btnRescan = findViewById(R.id.btnRescan);
-        btnBackToList = findViewById(R.id.btnBackToList);
+        btnDeleteSelected = findViewById(R.id.btnDeleteSelected);
 
-        // Шаг 5: создаём адаптер. Второй аргумент — слушатель удаления:
-        // при свайпе/нажатии «удалить» на элементе вызывается
-        // viewModel.deleteCode(position) — ViewModel обновит LiveData,
-        // observer в observeViewModel() перерисует список.
-        adapter = new ScannedCodesAdapter(this, position -> {
-            viewModel.deleteCode(position);
-        });
+        // Шаг 5: создаём адаптер.
+        adapter = new ScannedCodesAdapter();
 
         // Шаг 6: настраиваем RecyclerView — вертикальный LinearLayoutManager
         // и наш адаптер.
@@ -145,9 +142,22 @@ public class ListScannedActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        // «НАЗАД К СПИСКУ» → finish() — уничтожить этот экран и вернуться
-        // к предыдущему (ScanActivity или MainActivity — зависит от стека).
-        btnBackToList.setOnClickListener(v -> finish());
+        btnDeleteSelected.setOnClickListener(v -> {
+            Set<Integer> selected = adapter.getSelectedPositions();
+            if (selected.isEmpty()) {
+                Toast.makeText(this, "Ничего не выбрано", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            new AlertDialog.Builder(this)
+                    .setTitle("Удаление")
+                    .setMessage("Удалить " + selected.size() + " записей?")
+                    .setPositiveButton("Удалить", (dialog, which) -> {
+                        viewModel.deleteSelected(selected);
+                        adapter.clearSelection();
+                    })
+                    .setNegativeButton("Отмена", null)
+                    .show();
+        });
 
         // Шаг 8: подписываемся на LiveData ViewModel. Observer сработает,
         // когда ViewModel опубликует список кодов (после loadSessionCodes()

@@ -3,7 +3,6 @@ package com.example.qrscanner.ui.adapters;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -14,18 +13,15 @@ import com.example.qrscanner.models.QRCode;
 
 import java.util.ArrayList;
 import java.util.List;
+import android.widget.CheckBox;
+import java.util.HashSet;
+import java.util.Set;
 
 public class ScannedCodesAdapter extends RecyclerView.Adapter<ScannedCodesAdapter.ViewHolder> {
     private List<QRCode> codes = new ArrayList<>();
-    private OnDeleteClickListener onDeleteClickListener;
+    private Set<Integer> selectedPositions = new HashSet<>();
+    public ScannedCodesAdapter() { }
 
-    public interface OnDeleteClickListener {
-        void onDelete(int position);
-    }
-
-    public ScannedCodesAdapter(android.content.Context context, OnDeleteClickListener listener) {
-        this.onDeleteClickListener = listener;
-    }
 
     @NonNull
     @Override
@@ -39,10 +35,19 @@ public class ScannedCodesAdapter extends RecyclerView.Adapter<ScannedCodesAdapte
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         QRCode qrCode = codes.get(position);
         holder.tvQRCode.setText("QR-код: " + qrCode.getValue());
-        holder.btnDelete.setOnClickListener(v -> {
+
+        // Сначала снимаем ЧУЖОЙ слушатель: контейнер приехал с другой строки
+        holder.checkBoxSelect.setOnCheckedChangeListener(null);
+        // Галочка показывает блокнот: отмечена ли эта строка
+        holder.checkBoxSelect.setChecked(selectedPositions.contains(position));
+        // Теперь вешаем СВОЙ слушатель: тап → запись в блокнот
+        holder.checkBoxSelect.setOnCheckedChangeListener((buttonView, isChecked) -> {
             int currentPosition = holder.getAdapterPosition();
-            if (onDeleteClickListener != null && currentPosition != RecyclerView.NO_POSITION) {
-                onDeleteClickListener.onDelete(currentPosition);
+            if (currentPosition == RecyclerView.NO_POSITION) return;
+            if (isChecked) {
+                selectedPositions.add(currentPosition);
+            } else {
+                selectedPositions.remove(currentPosition);
             }
         });
     }
@@ -57,14 +62,24 @@ public class ScannedCodesAdapter extends RecyclerView.Adapter<ScannedCodesAdapte
         notifyDataSetChanged();
     }
 
+    /** Отдать блокнот: номера отмеченных строк. */
+    public Set<Integer> getSelectedPositions() {
+        return selectedPositions;
+    }
+
+    /** Очистить блокнот (после удаления). */
+    public void clearSelection() {
+        selectedPositions.clear();
+    }
+
     static class ViewHolder extends RecyclerView.ViewHolder {
         TextView tvQRCode;
-        ImageButton btnDelete;
+        CheckBox checkBoxSelect;
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
             tvQRCode = itemView.findViewById(R.id.tvQRCode);
-            btnDelete = itemView.findViewById(R.id.btnDelete);
+            checkBoxSelect = itemView.findViewById(R.id.checkBoxSelect);
         }
     }
 }
