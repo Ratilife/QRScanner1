@@ -128,7 +128,7 @@ public class InventoryActivity extends AppCompatActivity {
         // в onResume().
         btnCreateManually.setOnClickListener(v -> {
             getSupportFragmentManager().beginTransaction()
-                    .replace(android.R.id.content, new ManualInventoryFragment())
+                    .replace(R.id.fragmentContainer, new ManualInventoryFragment())
                     .addToBackStack(null)
                     .commit();
         });
@@ -136,7 +136,7 @@ public class InventoryActivity extends AppCompatActivity {
         // Та же логика: активность НЕ уходит в onPause(), фрагмент внутри неё.
         btnApprovedFormat.setOnClickListener(v -> {
             getSupportFragmentManager().beginTransaction()
-                    .replace(android.R.id.content, new ApprovedFormatFragment())
+                    .replace(R.id.fragmentContainer, new ApprovedFormatFragment())
                     .addToBackStack(null)
                     .commit();
         });
