@@ -12,7 +12,6 @@ import com.example.qrscanner.models.QRCode;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Date;
 import java.util.List;
 import java.util.Set;
 
@@ -36,14 +35,6 @@ public class QRCodeRepository {
         new InsertQRCodeAsyncTask(qrCodeDao).execute(entity);
     }
 
-    public void delete(QRCodeEntity qrCode) {
-        new DeleteQRCodeAsyncTask(qrCodeDao).execute(qrCode);
-    }
-
-    public void deleteById(long id) {
-        new DeleteByIdAsyncTask(qrCodeDao).execute(id);
-    }
-
     // Session management
     public void addSessionCode(QRCode qrCode) {
         sessionCodes.add(qrCode);
@@ -51,16 +42,6 @@ public class QRCodeRepository {
 
     public List<QRCode> getSessionCodes() {
         return sessionCodes;
-    }
-
-    public void clearSessionCodes() {
-        sessionCodes.clear();
-    }
-
-    public void removeSessionCode(int position) {
-        if (position >= 0 && position < sessionCodes.size()) {
-            sessionCodes.remove(position);
-        }
     }
 
     private static class InsertQRCodeAsyncTask extends AsyncTask<QRCodeEntity, Void, Void> {
@@ -77,33 +58,7 @@ public class QRCodeRepository {
         }
     }
 
-    private static class DeleteQRCodeAsyncTask extends AsyncTask<QRCodeEntity, Void, Void> {
-        private QRCodeDao qrCodeDao;
 
-        private DeleteQRCodeAsyncTask(QRCodeDao qrCodeDao) {
-            this.qrCodeDao = qrCodeDao;
-        }
-
-        @Override
-        protected Void doInBackground(QRCodeEntity... qrCodeEntities) {
-            qrCodeDao.delete(qrCodeEntities[0]);
-            return null;
-        }
-    }
-
-    private static class DeleteByIdAsyncTask extends AsyncTask<Long, Void, Void> {
-        private QRCodeDao qrCodeDao;
-
-        private DeleteByIdAsyncTask(QRCodeDao qrCodeDao) {
-            this.qrCodeDao = qrCodeDao;
-        }
-
-        @Override
-        protected Void doInBackground(Long... ids) {
-            qrCodeDao.deleteById(ids[0]);
-            return null;
-        }
-    }
     /**
      * Удаляет из списка сессии записи по набору позиций.
      * Удаление идёт от больших позиций к меньшим — иначе

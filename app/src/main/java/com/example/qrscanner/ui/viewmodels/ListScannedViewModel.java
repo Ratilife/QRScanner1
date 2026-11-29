@@ -29,19 +29,7 @@ public class ListScannedViewModel extends AndroidViewModel {
         sessionCodes.setValue(repository.getSessionCodes());
     }
 
-    public void deleteCode(int position) {
-        repository.removeSessionCode(position);
-        loadSessionCodes();
-    }
 
-    public void clearAllCodes() {
-        repository.clearSessionCodes();
-        loadSessionCodes();
-    }
-
-    public List<QRCode> getCodes() {
-        return repository.getSessionCodes();
-    }
 
     /** Удалить отмеченные записи и обновить список на доске объявлений. */
     public void deleteSelected(Set<Integer> positions) {

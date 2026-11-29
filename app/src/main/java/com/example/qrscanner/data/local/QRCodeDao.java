@@ -6,18 +6,14 @@ import androidx.lifecycle.LiveData;
 // Импортирует аннотацию @Dao из библиотеки Room.
 // Она указывает, что этот интерфейс является DAO (Data Access Object).
 import androidx.room.Dao;
-// Импортирует аннотацию @Delete из библиотеки Room.
-// Используется для пометки метода, удаляющего сущности.
-import androidx.room.Delete;
+
 // Импортирует аннотацию @Insert из библиотеки Room.
 // Используется для пометки метода, вставляющего сущности.
 import androidx.room.Insert;
 // Импортирует аннотацию @Query из библиотеки Room.
 // Позволяет писать SQL-запросы для выполнения операций с БД.
 import androidx.room.Query;
-// Импортирует аннотацию @Update из библиотеки Room.
-// Используется для пометки метода, обновляющего сущности.
-import androidx.room.Update;
+
 // Импортирует сущность QRCodeEntity, которую DAO будет использовать.
 import com.example.qrscanner.data.local.entities.QRCodeEntity;
 // Импортирует стандартный класс List для возврата коллекций
@@ -35,23 +31,12 @@ public interface QRCodeDao { // Объявление интерфейса DAO.
     // LiveData автоматически уведомляет наблюдателей (например, UI) об изменениях.
     LiveData<List<QRCodeEntity>> getAllCodes();
 
-    @Query("SELECT * FROM qr_codes WHERE id = :id")
-    LiveData<QRCodeEntity> getCodeById(long id);
+
 
     @Insert
     long insert(QRCodeEntity qrCode);
 
-    @Update
-    void update(QRCodeEntity qrCode);
 
-    @Delete
-    void delete(QRCodeEntity qrCode);
-
-    @Query("DELETE FROM qr_codes WHERE id = :id")
-    void deleteById(long id);
-
-    @Query("DELETE FROM qr_codes")
-    void deleteAll();
 }
 
 
