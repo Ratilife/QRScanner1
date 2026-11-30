@@ -52,13 +52,13 @@ import com.example.qrscanner.ui.viewmodels.InventoryViewModel;
  * ОСОБЕННОСТЬ: этот экран использует ФРАГМЕНТЫ (ManualInventoryFragment,
  * ApprovedFormatFragment) — как и SendActivity. При показе фрагмента
  * InventoryActivity НЕ уходит в onPause() — фрагмент живёт внутри
- * той же активности (в android.R.id.content).
+ * той же активности (в контейнере R.id.fragmentContainer под Toolbar).
  */
 
 public class InventoryActivity extends AppCompatActivity {
 
-    // ViewModel переживает пересоздание активности (например, поворот экрана).
-    private InventoryViewModel viewModel;
+
+
 
     // Три кнопки экрана инвентаризации:
     //   btnBasedOnJson     — инвентаризация на основе JSON (новая активность)
@@ -85,11 +85,9 @@ public class InventoryActivity extends AppCompatActivity {
         // (Toolbar + три кнопки).
         setContentView(R.layout.activity_inventory);
 
-        // Шаг 2: получаем ViewModel инвентаризации. При повороте экрана
-        // ViewModelProvider вернёт ТУ ЖЕ ViewModel (данные не потеряются).
-        viewModel = new ViewModelProvider(this, ViewModelProvider.AndroidViewModelFactory.getInstance(getApplication())).get(InventoryViewModel.class);
 
-        // Шаг 3: настраиваем Toolbar (верхнюю панель) как ActionBar.
+
+        // Шаг 2: настраиваем Toolbar (верхнюю панель) как ActionBar.
         // Это даёт кнопку «стрелка назад» в углу экрана.
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -102,12 +100,12 @@ public class InventoryActivity extends AppCompatActivity {
         // onStop() → onDestroy(). Тот же путь, что и у SendActivity.
         toolbar.setNavigationOnClickListener(v -> finish());
 
-        // Шаг 4: находим три кнопки по id.
+        // Шаг 3: находим три кнопки по id.
         btnBasedOnJson = findViewById(R.id.btnBasedOnJson);
         btnCreateManually = findViewById(R.id.btnCreateManually);
         btnApprovedFormat = findViewById(R.id.btnApprovedFormat);
 
-        // Шаг 5: вешаем слушатели нажатия.
+        // Шаг 4: вешаем слушатели нажатия.
         // ВНИМАНИЕ: код внутри лямбд СЕЙЧАС НЕ ВЫПОЛНЯЕТСЯ —
         // он выполнится только когда пользователь тапнет по кнопке.
 
@@ -122,7 +120,8 @@ public class InventoryActivity extends AppCompatActivity {
         });
         // «СОЗДАТЬ ВРУЧНУЮ» → показываем ФРАГМЕНТ ManualInventoryFragment.
         // ВАЖНО: показ фрагмента НЕ уводит InventoryActivity в onPause() —
-        // фрагмент живёт внутри той же активности (в android.R.id.content).
+        // фрагмент живёт внутри той же активности (в контейнере R.id.fragment
+        // Container под Toolbar).
         // addToBackStack(null) позволяет вернуться назад системной кнопкой
         // «назад»: сначала закроется фрагмент, InventoryActivity останется
         // в onResume().
