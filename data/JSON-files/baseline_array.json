@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Стул",
+    "code": "BASELINE-001",
+    "quantity": 5
+  },
+  {
+    "name": "Стол",
+    "code": "BASELINE-002",
+    "quantity": 2
+  }
+]

@@ -1,0 +1,6 @@
+Дата проверки:     03.12.2026
+Модель устройства: Xiaomi 2209116AG
+Версия Android: Android 13, API 33
+Ветка:  fix/roadmap
+Commit: d665ef5
+Путь к APK: F:\CURSOR\QRScanner1\app\build\outputs\apk\debug\app-debug.apk
